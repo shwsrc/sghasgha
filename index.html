@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Ascent Autenticador</title>
-    <meta charset="UTF-8">
+    <title>VALIDADO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="text-align: center; font-family: sans-serif; padding-top: 50px; background-color: #1A264D; color: white;">
-    <h1>✅ Dispositivo Identificado</h1>
-    <p>Sincronizando token de segurança...</p>
+<body style="background:#1A264D; color:white; text-align:center; padding-top:100px; font-family:sans-serif;">
+    <h1 style="color:#25D366;">UDID RECONHECIDO!</h1>
+    <p>Clique no botão abaixo para liberar o WhatsApp:</p>
+    
+    <a href="ascent://auth?status=success&token=fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(&payload=valid" 
+       style="display:inline-block; padding:20px 40px; background:#25D366; color:white; text-decoration:none; border-radius:10px; font-weight:bold; font-size:20px;">
+       LIBERAR AGORA
+    </a>
 
     <script>
-        // A chave "secreta" que você achou no código
-        const tokenSecret = "fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(";
-        
-        // O link de retorno montado com as informações que o app espera
-        // O app usa o esquema 'ascent://'
-        const successURL = `ascent://auth?status=success&token=${encodeURIComponent(tokenSecret)}&payload=valid`;
-        
-        setTimeout(function() {
-            window.location.href = successURL;
-        }, 1500);
+        // Tenta forçar a abertura automática
+        window.location.href = "ascent://auth?status=success&token=fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(&payload=valid";
     </script>
-
-    <button onclick="window.location.href='ascent://auth?status=success&token=fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(&payload=valid'" 
-            style="padding: 15px 30px; font-size: 18px; background-color: #25D366; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
-        CONFIRMAR NO WHATSAPP
-    </button>
 </body>
 </html>
