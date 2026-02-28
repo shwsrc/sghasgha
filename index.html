@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Autenticação Concluída</title>
+    <meta charset="UTF-8">
+</head>
+<body style="text-align: center; font-family: sans-serif; padding-top: 50px;">
+    <h1>✅ Dispositivo Autorizado!</h1>
+    <p>Você será redirecionado para o WhatsApp em instantes...</p>
+
+    <script>
+        // Esse é o comando que o mod Ascent espera para liberar o menu
+        const successURL = "ascent://auth?status=success&token=LIBERADO";
+        
+        // Tenta redirecionar automaticamente após 1 segundo
+        setTimeout(function() {
+            window.location.href = successURL;
+        }, 1000);
+    </script>
+
+    <button onclick="window.location.href='ascent://auth?status=success&token=LIBERADO'" 
+            style="padding: 15px 30px; font-size: 20px; background-color: #25D366; color: white; border: none; border-radius: 10px; cursor: pointer;">
+        CLIQUE AQUI PARA VOLTAR
+    </button>
+</body>
+</html>
