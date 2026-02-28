@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Autenticação Concluída</title>
+    <title>Ascent Autenticador</title>
     <meta charset="UTF-8">
 </head>
-<body style="text-align: center; font-family: sans-serif; padding-top: 50px;">
-    <h1>✅ Dispositivo Autorizado!</h1>
-    <p>Você será redirecionado para o WhatsApp em instantes...</p>
+<body style="text-align: center; font-family: sans-serif; padding-top: 50px; background-color: #1A264D; color: white;">
+    <h1>✅ Dispositivo Identificado</h1>
+    <p>Sincronizando token de segurança...</p>
 
     <script>
-        // Esse é o comando que o mod Ascent espera para liberar o menu
-        const successURL = "ascent://auth?status=success&token=LIBERADO";
+        // A chave "secreta" que você achou no código
+        const tokenSecret = "fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(";
         
-        // Tenta redirecionar automaticamente após 1 segundo
+        // O link de retorno montado com as informações que o app espera
+        // O app usa o esquema 'ascent://'
+        const successURL = `ascent://auth?status=success&token=${encodeURIComponent(tokenSecret)}&payload=valid`;
+        
         setTimeout(function() {
             window.location.href = successURL;
-        }, 1000);
+        }, 1500);
     </script>
 
-    <button onclick="window.location.href='ascent://auth?status=success&token=LIBERADO'" 
-            style="padding: 15px 30px; font-size: 20px; background-color: #25D366; color: white; border: none; border-radius: 10px; cursor: pointer;">
-        CLIQUE AQUI PARA VOLTAR
+    <button onclick="window.location.href='ascent://auth?status=success&token=fK9@bN4$zP6!sW8*qE2%hG7#uJ1&cV5(&payload=valid'" 
+            style="padding: 15px 30px; font-size: 18px; background-color: #25D366; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+        CONFIRMAR NO WHATSAPP
     </button>
 </body>
 </html>
